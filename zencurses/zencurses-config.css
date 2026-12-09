@@ -43,10 +43,13 @@ browser[transparent="true"],
 	padding: 0 !important;
 }
 
+/* Do not paint outside browser bounds: docked DevTools can otherwise
+   cover the page with a viewport-sized opaque shadow. Backgrounds above
+   already supply the Gruvbox color. */
 #tabbrowser-tabpanels browser,
 #tabbrowser-tabpanels .browserStack,
 #tabbrowser-tabpanels .browserContainer {
-	box-shadow: 0 0 0 100vmax #282828 !important;
+	box-shadow: none !important;
 }
 
 #TabsToolbar{
@@ -90,7 +93,7 @@ browser[transparent="true"],
 }
 
 #zen-sidebar-splitter {
-	background: #ec5440 !important;
+	background: transparent !important;
 	border: none !important;
 	border-radius: 0px;
 	max-width: 1px !important;
@@ -99,10 +102,13 @@ browser[transparent="true"],
 	width: 1px !important;
 	margin-right: 4px;
 	margin-left: 4px;
-	margin-top: 10%;
+	margin-top: auto !important;
+	margin-bottom: auto !important;
+	align-self: center !important;
+	flex: 0 0 auto !important;
 	height: 80% !important;
   &:hover {
-    background: #ec5440 !important;
+    background: transparent !important;
   }
 }
 
@@ -112,12 +118,18 @@ browser[transparent="true"],
 	width: 1px !important;
 }
 
+/* Hide the divider paint without changing the resize handle's layout. */
+#zen-sidebar-splitter::before {
+	background: transparent !important;
+}
+
 .urlbar {
   --urlbarView-separator-color: #ec5440 !important;
 }
 
+/* Leave native HTML select dropdowns to Zen's built-in popup styling. */
 panel,
-menupopup {
+menupopup:not(#ContentSelectDropdown):not(#ContentSelectDropdown *) {
 	--arrowpanel-border-color: #e5503e !important;
 	--arrowpanel-border-radius: 0 !important;
 	--arrowpanel-menuitem-border-radius: 0 !important;
@@ -252,8 +264,8 @@ popupnotification .popup-notification-button:hover {
 #tabContextMenu,
 #toolbar-context-menu,
 #placesContext,
-menupopup[placespopup="true"],
-menupopup:not([type="arrow"]) {
+menupopup[placespopup="true"]:not(#ContentSelectDropdown):not(#ContentSelectDropdown *),
+menupopup:not([type="arrow"]):not(#ContentSelectDropdown):not(#ContentSelectDropdown *) {
 	--panel-background: #282828 !important;
 	--panel-border-color: #e5503e !important;
 	--panel-color: #ebdbb2 !important;
@@ -261,7 +273,10 @@ menupopup:not([type="arrow"]) {
 	--menu-color: #ebdbb2 !important;
 	--menu-background-color: #282828 !important;
 	--menu-border-color: #e5503e !important;
-	background-color: #282828 !important;
+	/* Keep the painted border inside the native popup surface. This gives
+	   fractional-scale rounding some room without adding a visible shadow. */
+	background: transparent !important;
+	padding: 2px !important;
 	color: #ebdbb2 !important;
 }
 
@@ -269,8 +284,10 @@ menupopup:not([type="arrow"]) {
 #tabContextMenu::part(content),
 #toolbar-context-menu::part(content),
 #placesContext::part(content),
-menupopup[placespopup="true"]::part(content),
-menupopup:not([type="arrow"])::part(content) {
+menupopup[placespopup="true"]:not(#ContentSelectDropdown):not(#ContentSelectDropdown *)::part(content),
+menupopup:not([type="arrow"]):not(#ContentSelectDropdown):not(#ContentSelectDropdown *)::part(content) {
+	margin: 0 !important;
+	box-sizing: border-box !important;
 	background-color: #282828 !important;
 	border: 1px solid #e5503e !important;
 	border-radius: 0 !important;
@@ -486,6 +503,58 @@ panel:where([type="arrow"]) {
 	background-color: #504945 !important;
 }
 
+/* Keep the active border visible even when Zen paints the tab background. */
+#tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):is([selected], [visuallyselected]) .tab-background {
+	border: 1px solid #ec5440 !important;
+	border-radius: 0 !important;
+	box-sizing: border-box !important;
+	box-shadow: none !important;
+}
+
+/* New Zen versions expose boolean selected attributes as selected="". */
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) {
+	background: #625F5D !important;
+	border: 1px solid #ec5440 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+#tabbrowser-tabs .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) :is(.tab-background, .tab-content, .tab-stack, .tab-icon-stack),
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) :is(.tab-background, .tab-content, .tab-stack, .tab-icon-stack) {
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-background::before,
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-background::after,
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-content::before,
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-content::after {
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-loading-burst {
+	opacity: 0 !important;
+}
+
+/* Paint the selected surface itself: Zen can cover the outer tab border. */
+#tabbrowser-tabs .tabbrowser-tab:is([selected], [visuallyselected]) .tab-content,
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-content {
+	background: #625F5D !important;
+	background-color: #625F5D !important;
+}
+#tabbrowser-tabs .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-content,
+#tabbrowser-tabs .tabbrowser-tab:is([selected], [visuallyselected]) .tab-content,
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-content {
+	background: #625F5D !important;
+	background-color: #625F5D !important;
+	outline: 1px solid #ec5440 !important;
+	outline-offset: -1px !important;
+	border-radius: 0 !important;
+}
+
 #navigator-toolbox[zen-sidebar-expanded="true"] #tabbrowser-tabs .tabbrowser-tab .tab-icon-overlay[zen-essential="true"] {
 	background: transparent !important;
 	background-color: transparent !important;
@@ -507,6 +576,28 @@ panel:where([type="arrow"]) {
   }
 }
 
+
+/* Hide the sidebar's scrollbar, while keeping wheel and touchpad scrolling. */
+#zen-tabs-wrapper,
+#zen-tabs-wrapper *,
+#navigator-toolbox,
+#navigator-toolbox *,
+#tabbrowser-tabs,
+#tabbrowser-tabs *,
+#tabbrowser-arrowscrollbox::part(scrollbox),
+#navigator-toolbox arrowscrollbox::part(scrollbox) {
+	scrollbar-width: none !important;
+}
+
+#navigator-toolbox scrollbar {
+	visibility: collapse !important;
+}
+
+/* Zen's XUL scrollbar thumb may live outside the tab wrapper. Keep its
+   layout and scrolling behavior, but hide its paint in browser chrome. */
+slider > thumb {
+	opacity: 0 !important;
+}
 
 #tabbrowser-tabs {
 	border: 1px solid #ec5440 !important;
@@ -534,8 +625,12 @@ panel:where([type="arrow"]) {
 
 #tabs-newtab-button.toolbarbutton-1::before {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  inset: 0 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  pointer-events: none;
   background-color: transparent;
   transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
 }

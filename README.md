@@ -18,6 +18,22 @@ The need from this came entirely from myself. As I was using a custom Spicetify 
 
 
 
+## Install
+
+1. In Zen, open `about:support` and open the active **Profile Folder**. Create a `chrome` folder there if needed.
+2. Back up any existing `userChrome.css` and `userContent.css`. Copy those two files from this repo, plus the `zencurses/` directory, into the profile’s `chrome/` folder. If you already use custom CSS, merge the imports instead of replacing your files.
+3. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`, then restart Zen.
+
+The included `user.js` is not required for the theme. Leave the debugger connection prompt enabled for normal use.
+
+## Layout and customization
+
+- `zencurses/zencurses-colors.css` defines the palette. `zencurses/zencurses-config.css` controls browser chrome.
+- The current layout uses an inset **Tabs** label, a square accent border, and a distinct selected-tab fill. The sidebar scrollbar is hidden without disabling scrolling or resizing.
+- Popup rules keep borders inside the popup surface. Native HTML select menus keep Zen’s styling, and docked DevTools do not get an extra border outside the browser.
+- `userContent.css` styles the new-tab page. Its Gmail and ChatGPT imports are optional; remove either import to disable it.
+- Synced from the active Zen `1.24.3b` release profile on Arch Linux. The screenshot above is an older preview. Zen updates can change internal selectors.
+
 <h2 align="left">Can I contribute?</h2>
 
 ###

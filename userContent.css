@@ -1,3 +1,7 @@
+/* Optional site themes. Remove an import to disable it. */
+@import url("zencurses/gmail-gruvbox.css");
+@import url("zencurses/chatgpt-gruvbox.css");
+
 @-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
 	:root {
 		--newtab-background-color: #282828 !important;

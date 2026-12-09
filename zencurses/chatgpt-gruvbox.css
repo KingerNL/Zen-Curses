@@ -1,0 +1,228 @@
+/* ChatGPT Gruvbox for Zen.
+ * Disable by removing its import from userContent.css and restarting.
+ * Uses theme tokens where possible; site updates may require adjustments.
+ * No image filters or blanket overrides of code syntax colors.
+ */
+@-moz-document domain("chatgpt.com"), domain("chat.openai.com") {
+  :root, .dark, .light {
+    color-scheme: dark !important;
+    --gb-bg: #282828;
+    --gb-panel: #32302f;
+    --gb-hover: #3c3836;
+    --gb-selection: #504945;
+    --gb-text: #bdae93;
+    --gb-bright: #ebdbb2;
+    --gb-accent: #d74636;
+
+    --main-surface-primary: #282828 !important;
+    --main-surface-secondary: #32302f !important;
+    --main-surface-tertiary: #3c3836 !important;
+    --sidebar-surface-primary: #282828 !important;
+    --sidebar-surface-secondary: #3c3836 !important;
+    --sidebar-surface-tertiary: #504945 !important;
+    --sidebar-title-primary: #ebdbb2 !important;
+    --sidebar-body-primary: #bdae93 !important;
+    --sidebar-icon: #bdae93 !important;
+    --surface-hover: #3c3836 !important;
+    --surface-error: #442823 !important;
+    --text-primary: #ebdbb2 !important;
+    --text-secondary: #bdae93 !important;
+    --text-tertiary: #a89984 !important;
+    --text-quaternary: #928374 !important;
+    --text-placeholder: #a89984 !important;
+    --text-error: #fb4934 !important;
+    --text-link: #83a598 !important;
+    --text-inverted: #282828 !important;
+    --icon-primary: #ebdbb2 !important;
+    --icon-secondary: #bdae93 !important;
+    --icon-tertiary: #928374 !important;
+    --border-light: #3c3836 !important;
+    --border-medium: #504945 !important;
+    --border-heavy: #665c54 !important;
+    --border-xheavy: #928374 !important;
+    --border-sharp: #665c54 !important;
+    --message-surface: #3c3836 !important;
+    --composer-surface-primary: #32302f !important;
+    --composer-surface-secondary: #3c3836 !important;
+    --composer-blue-bg: #504945 !important;
+    --composer-blue-hover: #665c54 !important;
+    --composer-blue-text: #ebdbb2 !important;
+    --selection: #504945 !important;
+
+    /* Newer versions use these generic surface tokens. */
+    --bg-primary: #282828 !important;
+    --bg-secondary: #32302f !important;
+    --bg-tertiary: #3c3836 !important;
+    --bg-elevated-primary: #32302f !important;
+    --bg-elevated-secondary: #3c3836 !important;
+    --bg-accent-static: #d74636 !important;
+    --text-accent: #83a598 !important;
+    --interactive-bg-primary-default: #d74636 !important;
+    --interactive-bg-primary-hover: #ec5440 !important;
+    --interactive-bg-secondary-default: #3c3836 !important;
+    --interactive-bg-secondary-hover: #504945 !important;
+    accent-color: #d74636 !important;
+  }
+
+  html, body, main {
+    background-color: #282828 !important;
+    color: #bdae93 !important;
+  }
+  #history {
+    background: #282828 !important;
+    border-right: 1px solid #d74636 !important;
+  }
+  /* Thread footer surface (match class tokens, not their ordering). */
+  .w-full.flex-col.px-0.pt-2.flex[class~="pb-2.5"] {
+    background: #282828 !important;
+  }
+
+  /* Flat chat/project rows, including the currently selected chat. */
+  #history a,
+  #history a[aria-current="page"],
+  [class~="group/project-unfurl-row"].relative {
+    background: #282828 !important;
+  }
+  [class~="group/project-unfurl-row"].relative :is(a, button) {
+    background: transparent !important;
+  }
+  #history a:hover,
+  #history a[aria-current="page"]:hover,
+  [class~="group/project-unfurl-row"].relative:hover {
+    background: #3c3836 !important;
+  }
+
+  /* Sidebar navigation and project rows share these menu-item tokens.
+     Override the inline palette, including active/open states. */
+  [data-sidebar-item="true"] {
+    --menu-item-background: #282828 !important;
+    --menu-item-active: #282828 !important;
+    --menu-item-open: #282828 !important;
+    --menu-item-pressed: #282828 !important;
+    --menu-item-highlighted: #3c3836 !important;
+    background: #282828 !important;
+  }
+  [data-sidebar-item="true"]:hover,
+  [class~="group/project-unfurl-row"]:hover > [data-sidebar-item="true"] {
+    background: #3c3836 !important;
+  }
+
+  /* Use the writing block's existing border overlay and rounded corners. */
+  [data-oai-writing-block-surface] {
+    --wb-border: #df4837 !important;
+    --wb-border-hover: #df4837 !important;
+  }
+  [data-writing-block-fullscreen-shell-border="true"] {
+    box-shadow: inset 0 0 0 1px #df4837 !important;
+  }
+
+  /* Conversation text; leave syntax-highlighted code descendants alone. */
+  [data-message-author-role] .markdown {
+    color: #bdae93 !important;
+    --tw-prose-body: #bdae93 !important;
+    --tw-prose-headings: #ebdbb2 !important;
+    --tw-prose-bold: #ebdbb2 !important;
+    --tw-prose-links: #83a598 !important;
+    --tw-prose-code: #ebdbb2 !important;
+    --tw-prose-quotes: #bdae93 !important;
+  }
+  .markdown :is(h1, h2, h3, h4, strong) {
+    color: #ebdbb2 !important;
+  }
+  .markdown a {
+    color: #83a598 !important;
+  }
+  .markdown blockquote {
+    border-left-color: #d74636 !important;
+    color: #bdae93 !important;
+  }
+  .markdown hr {
+    border-color: #665c54 !important;
+  }
+  .markdown pre {
+    background: #1d2021 !important;
+    border: 1px solid #665c54 !important;
+  }
+  .markdown :not(pre) > code {
+    background-color: #3c3836 !important;
+    color: #ebdbb2 !important;
+  }
+
+  /* Hide the disclaimer and its dedicated grid wrapper, including spacing. */
+  [data-testid="thread-disclaimer"],
+  .invisible.mt-auto.grid:has(> .visible > [data-testid="thread-disclaimer"]) {
+    display: none !important;
+  }
+
+  /* Remove ChatGPT's hidden chat text-measurement element. */
+  span.pointer-events-none.invisible.absolute.h-0.w-max.max-w-none.overflow-hidden.text-size-chat.whitespace-pre[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* Hide promotional beacon banners and their container. */
+  aside:has(button[aria-label="Dismiss ChatGPT beacon banner"]),
+  div[class^="container-"]:has(> aside button[aria-label="Dismiss ChatGPT beacon banner"]) {
+    display: none !important;
+  }
+
+  /* Remove the decorative fade behind the sticky composer footer. */
+  #thread-bottom-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    mask-image: none !important;
+  }
+  #thread-bottom-container::before,
+  #thread-bottom-container::after {
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Project breadcrumb surface; retain the link's own hover styling. */
+  .translucent-surface:has(a[aria-label^="Open "][href$="/project"]) {
+    background: #282828 !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Composer: style the containing surface as well as its editable field. */
+  form:has(#prompt-textarea) [class*="bg-token-bg-primary"],
+  form:has(#prompt-textarea) [class*="bg-token-main-surface-primary"],
+  form:has(#prompt-textarea) [class*="bg-token-composer-surface-primary"] {
+    background-color: #32302f !important;
+    box-shadow: inset 0 0 0 1px #d74636 !important;
+  }
+  #prompt-textarea {
+    color: #ebdbb2 !important;
+    caret-color: #ec5440 !important;
+  }
+  #prompt-textarea::placeholder {
+    color: #a89984 !important;
+  }
+  button[data-testid="send-button"]:not(:disabled) {
+    background: #d74636 !important;
+    color: #ebdbb2 !important;
+  }
+  button[data-testid="send-button"]:not(:disabled):hover {
+    background: #ec5440 !important;
+  }
+  [role="dialog"], [role="menu"] {
+    background-color: #32302f !important;
+    color: #ebdbb2 !important;
+    border: 1px solid #d74636 !important;
+  }
+  [role="menuitem"]:is(:hover, [data-highlighted]) {
+    background: #504945 !important;
+  }
+  :focus-visible {
+    outline-color: #d74636 !important;
+  }
+  ::selection {
+    background: #504945 !important;
+    color: #fbf1c7 !important;
+  }
+  * {
+    scrollbar-width: thin !important;
+    scrollbar-color: #df4837 #282828 !important;
+  }
+}

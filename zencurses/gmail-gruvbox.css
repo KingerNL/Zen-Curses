@@ -1,0 +1,387 @@
+/* Gmail Gruvbox — application UI and opened messages, no image filters.
+ * Gmail's internal class names may change; refine selectors if needed.
+ * Disable by removing the import from userContent.css and restarting Zen.
+ */
+@-moz-document domain("mail.google.com") {
+  :root {
+    --gmail-gb-bg: #282828;
+    --gmail-gb-panel: #32302f;
+    --gmail-gb-hover: #3c3836;
+    --gmail-gb-selected: #504945;
+    --gmail-gb-fg: #ebdbb2;
+    --gmail-gb-muted: #bdae93;
+    --gmail-gb-accent: #ec5440;
+  }
+
+  /* Hide the AI upgrade element and its button/link if this is an inner layer. */
+  .s1rbBe,
+  .FOBRw-ano,
+  :is(button, a, [role="button"]):has(.FOBRw-ano) {
+    display: none !important;
+  }
+
+  /* Application shell, header, navigation, and inbox toolbar. */
+  html, body, .bkK, .bAt, .aeH, .aeN, .aeJ,
+  .aUx, .aKh, .G-atb, .AO,
+  header[role="banner"], .gb_Ma, .gb_Pa {
+    background-color: var(--gmail-gb-bg) !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+
+  /* Let folder rows and their hover/selection surface reach the right edge. */
+  .aeN .aim {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+  .aeN .aim .TO {
+    margin-right: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
+  /* Sidebar labels and folder counts. Do not recolor user label swatches. */
+  .TN, .TN .TO, .TN .nU > .n0, .TN .nL, .TN .bsU,
+  .aim .n0, .aim .bsU {
+    color: var(--gmail-gb-fg) !important;
+  }
+  .TN:hover, .TN:hover .TO {
+    background-color: var(--gmail-gb-hover) !important;
+  }
+  .nZ, .nZ .TO {
+    background-color: var(--gmail-gb-selected) !important;
+    border-radius: 0 !important;
+  }
+  .nZ .n0, .nZ .bsU {
+    color: var(--gmail-gb-accent) !important;
+  }
+
+  /* Compose launcher. */
+  .T-I.T-I-KE.L3 {
+    background: var(--gmail-gb-hover) !important;
+    color: var(--gmail-gb-fg) !important;
+    border: 1px solid var(--gmail-gb-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .T-I.T-I-KE.L3:is(:hover, :focus-visible) {
+    background: var(--gmail-gb-selected) !important;
+  }
+
+  /* Search field. */
+  form[role="search"] {
+    background: var(--gmail-gb-hover) !important;
+    color: var(--gmail-gb-fg) !important;
+    border: 1px solid #665c54 !important;
+    border-radius: 0 !important;
+  }
+  form[role="search"] input,
+  form[role="search"] button {
+    color: var(--gmail-gb-fg) !important;
+  }
+  form[role="search"] input::placeholder {
+    color: var(--gmail-gb-muted) !important;
+  }
+
+  /* Inbox: preserve bold unread subjects, stars, and colored labels. */
+  .AO .aDP, .AO .aeF, .AO .Cp, .AO .F {
+    background-color: var(--gmail-gb-bg) !important;
+  }
+  .zA {
+    background: var(--gmail-gb-bg) !important;
+    color: var(--gmail-gb-muted) !important;
+    box-shadow: inset 0 -1px #3c3836 !important;
+  }
+  .zA.zE {
+    background: var(--gmail-gb-panel) !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+  .zA:hover {
+    background: var(--gmail-gb-hover) !important;
+  }
+  .zA.x7, .zA[aria-selected="true"] {
+    background: var(--gmail-gb-selected) !important;
+    box-shadow: inset 2px 0 var(--gmail-gb-accent), inset 0 -1px #665c54 !important;
+  }
+  .zA .yP, .zA .zF, .zA .bog, .zA .xW {
+    color: inherit !important;
+  }
+  .zA .y2 {
+    color: #a89984 !important;
+  }
+
+  /* Category tabs and toolbar text. */
+  .aKz, .aRz, .aAy {
+    background-color: var(--gmail-gb-bg) !important;
+    color: var(--gmail-gb-muted) !important;
+  }
+  .aKz[aria-selected="true"], .aRz[aria-selected="true"] {
+    color: var(--gmail-gb-accent) !important;
+    box-shadow: inset 0 -2px var(--gmail-gb-accent) !important;
+  }
+  .G-atb .T-I, .G-atb .Dj, .G-atb .ts {
+    color: var(--gmail-gb-fg) !important;
+  }
+
+  /* Opened conversation and email body. Override HTML email backgrounds
+     locally; this does not modify the message itself or invert images. */
+  .AO .if, .AO .iY, .AO .ii, .AO .adn, .AO .gs,
+  .AO .a3s {
+    background: #282828 !important;
+    color: #bdae93 !important;
+  }
+  .AO .a3s :not(img):not(svg):not(svg *):not(video):not(canvas) {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+  }
+  .AO .a3s a:link,
+  .AO .a3s a:visited {
+    color: #83a598 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Outer conversation/footer layers behind the reply controls. */
+  .AO .aHU, .AO .aia, .AO .aeJ, .AO .aeF,
+  .AO .nH:has(> .aHU), .AO .nH:has(> .aia) {
+    background: #282828 !important;
+    color: #bdae93 !important;
+  }
+  /* Sidebar and navigation separators. */
+  .aic:not(.a3s *) {
+    border-bottom: none !important;
+    border-right: 1px solid #d74636 !important;
+  }
+  .gb_Td.gb_Wd.gb_8d.gb_bd {
+    border-bottom: 1px solid #d74636 !important;
+  }
+  .I6agWe:not(.a3s *),
+  .V3.aam:not(.a3s *) {
+    border-right: 1px solid #d74636 !important;
+  }
+
+  /* Message separator: bottom border only. */
+  .AO .adn.ads {
+    border: none !important;
+    border-bottom: 1px solid #d74636 !important;
+    box-shadow: none !important;
+  }
+  /* Keep layout wrappers unframed. */
+  .nH:not(.a3s *),
+  .nH.btDi4d,
+  .AO .aHU {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .nH.a98.iY {
+    position: relative !important;
+    border-right: none !important;
+  }
+  /* Draw the divider at the inner edge of the existing 16px padding. */
+  .nH.a98.iY::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 16px;
+    width: 1px;
+    background: #d74636;
+    pointer-events: none;
+  }
+
+  /* Thin red scrollbar in the mail pane; leave email content untouched. */
+  .AO, .AO :not(.a3s):not(.a3s *) {
+    scrollbar-width: thin !important;
+    scrollbar-color: #df4837 #282828 !important;
+  }
+  .nM:not(.a3s *) {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Exact footer structure: .nr.wR is an additional painted layer.
+     The reaction control is a native button, without role="button". */
+  .btDi4d,
+  .btDi4d > div,
+  .btDi4d > div > div,
+  .btDi4d .amr,
+  .btDi4d .nr.wR,
+  .btDi4d .amn,
+  .btDi4d .wrsVRe {
+    background: #282828 !important;
+    color: #bdae93 !important;
+  }
+  .btDi4d .nr.wR {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .btDi4d .ams,
+  .btDi4d .wrsVRe button {
+    background: #282828 !important;
+    color: #bdae93 !important;
+    border: 1px solid #d74636 !important;
+    box-shadow: none !important;
+  }
+  .btDi4d .ams:is(:hover, :focus-visible),
+  .btDi4d .wrsVRe button:is(:hover, :focus-visible) {
+    background: #3c3836 !important;
+    color: #ebdbb2 !important;
+  }
+  .btDi4d .wrsVRe button svg {
+    fill: currentColor !important;
+  }
+
+  /* Bottom-of-message Reply / Forward / reaction controls. */
+  .AO .amn, .AO .amr, .AO .aAt {
+    background: #282828 !important;
+    color: #bdae93 !important;
+  }
+  .AO :is(.ams, .amn [role="button"], .amr [role="button"],
+    [role="button"][aria-label*="Reply"],
+    [role="button"][aria-label*="Forward"],
+    [role="button"][aria-label*="reaction" i],
+    [role="button"][aria-label*="emoji" i]):not(.a3s *) {
+    background: #282828 !important;
+    color: #bdae93 !important;
+    border: 1px solid #d74636 !important;
+    box-shadow: none !important;
+  }
+  .AO :is(.ams, .amn [role="button"], .amr [role="button"],
+    [role="button"][aria-label*="Reply"],
+    [role="button"][aria-label*="Forward"],
+    [role="button"][aria-label*="reaction" i],
+    [role="button"][aria-label*="emoji" i]):not(.a3s *):is(:hover, :focus-visible) {
+    background: #3c3836 !important;
+    color: #ebdbb2 !important;
+    border-color: #d74636 !important;
+  }
+  .AO .ams :is(span, svg),
+  .AO .amn [role="button"] :is(span, svg) {
+    color: inherit !important;
+  }
+
+  /* Message header and compose surfaces. */
+  .ha, .hP, .gD, .g3, .go {
+    color: #bdae93 !important;
+  }
+  .M9, .AD, .aDh {
+    background-color: var(--gmail-gb-bg) !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+
+  /* .AD is an inner section; the complete compose window is .M9. */
+  .M9,
+  .aCk {
+    border: none !important;
+    border-top: 1px solid #df4837 !important;
+    border-right: 1px solid #df4837 !important;
+    border-left: 1px solid #df4837 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Compose title bar, including the "New Message" section. */
+  .Hy, .Hp,
+  .aYF, .aYF > div, .aYG,
+  .cf.Ht-ql-thxFLe-aOr {
+    background: #3c3836 !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+
+  /* Minimize, pop-out/full-screen, and close icons. */
+  .aYF :is(.Ha, .Hq, .Hl, .pYTkkf-JX-ano),
+  .aYF :is([aria-label*="Minimize" i], [aria-label*="Full screen" i],
+    [aria-label*="Pop-out" i], [aria-label*="close" i]) {
+    color: var(--gmail-gb-muted) !important;
+    opacity: 1 !important;
+    filter: brightness(0) saturate(100%) invert(79%) sepia(9%)
+      saturate(647%) hue-rotate(356deg) brightness(94%) contrast(87%) !important;
+  }
+  .aYF :is(.Ha, .Hq, .Hl, [aria-label*="Minimize" i],
+    [aria-label*="Full screen" i], [aria-label*="Pop-out" i],
+    [aria-label*="close" i]) :is(svg, path) {
+    fill: var(--gmail-gb-muted) !important;
+    stroke: var(--gmail-gb-muted) !important;
+  }
+
+  /* Current Gmail title-bar icon component. Its SVGs inherit this color. */
+  .pYTkkf-JX-ank-Rtc0Jf {
+    color: #bdae93 !important;
+  }
+  .pYTkkf-JX-ank-Rtc0Jf :is(span, svg, path) {
+    color: inherit !important;
+    fill: currentColor !important;
+  }
+
+  /* Recipient input (To/Cc/Bcc) and its PeopleKit wrappers. */
+  .agb[peoplekit-id] {
+    background: #282828 !important;
+  }
+  .oL.aDm.az9,
+  .oL.aDm.az9 span {
+    color: #bdae93 !important;
+  }
+  .afx[role="listbox"],
+  .afx[role="listbox"] .aH9,
+  .afx[role="listbox"] input.agP,
+  .afx[role="listbox"] .aIa {
+    background: #282828 !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+  .afx[role="listbox"] input.agP {
+    caret-color: var(--gmail-gb-accent) !important;
+  }
+  .afx[role="listbox"] input.agP::placeholder {
+    color: var(--gmail-gb-muted) !important;
+  }
+
+  .HM .ahe::after {
+    background: none !important;
+  }
+
+  /* Reply/compose recipient and editor container. */
+  td.I5,
+  td.I5 > form.bAs,
+  td.I5 table.IG,
+  .aC2,
+  .aC3 {
+    background-color: #282828 !important;
+  }
+
+  /* Editable message area. */
+  .M9 :is(.aoP, .Ar, .Au, .Am, .Al, .LW-avf),
+  .AD :is(.aoP, .Ar, .Au, .Am, .Al, .LW-avf),
+  .M9 [contenteditable="true"],
+  .AD [contenteditable="true"] {
+    background-color: #282828 !important;
+    background-image: none !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+
+  .AD input[name="subjectbox"] {
+    background: var(--gmail-gb-bg) !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+  /* Send and "More send options": match the Compose button palette. */
+  .AD .dC {
+    background: var(--gmail-gb-hover) !important;
+    border: 1px solid var(--gmail-gb-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .AD .dC .T-I-atl {
+    background: var(--gmail-gb-hover) !important;
+    color: var(--gmail-gb-fg) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .AD .dC .hG {
+    border-left: 1px solid var(--gmail-gb-accent) !important;
+  }
+  .AD .dC .T-I-atl:is(:hover, :focus-visible) {
+    background: var(--gmail-gb-selected) !important;
+    color: var(--gmail-gb-fg) !important;
+  }
+}
